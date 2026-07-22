@@ -1,0 +1,23 @@
+﻿@using CohortTool.Core.Models.Entities.Enumerations;
+@model AnalysisViewModel
+<div class="mb-2 d-flex align-items-center">
+    <input class="btn-check" type="checkbox" id="show-context-map" value="true" name="ShowContextMap" checked="@(Model.ShowContextMap)" />
+
+    @if (Model.WorkflowStep == WorkflowStep.FinalAnalysis)
+    {
+        <label class="btn btn-outline-primary col" for="show-context-map">
+            Show Comparison Map
+        <span><input type="checkbox" class="form-check-input" id="show-context-map-internal" checked="@(Model.ShowContextMap)" /></span>
+        </label>
+    }
+</div>
+<div class="d-flex mb-2">
+    @if (Model.WorkflowStep < WorkflowStep.FinalAnalysis)
+    {     
+        <button type="submit" class="btn-success btn btn-row-first" id="submit-btn" name="Submit">Next</button>
+    }
+    else
+    {
+        <button type="submit" class="btn-success btn btn-row-first" id="submit-btn" name="Submit">Update</button>
+    }
+</div>

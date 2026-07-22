@@ -1,0 +1,8 @@
+﻿@model AnalysisViewModel
+
+@await Component.InvokeAsync("History")
+
+<div class="d-flex mb-2">
+    <button type="submit" class="btn btn-primary btn-row-first" id="new-analysis" asp-action="NewAnalysis" asp-controller="Analysis">New</button>
+    <button type="button" class="btn-primary btn btn-row" data-bs-toggle="modal" data-bs-target="#saveModal" id="open-save-user-state">Save</button>
+</div>

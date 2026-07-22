@@ -1,0 +1,38 @@
+﻿<div class="modal fade" id="exportMapModal" tabindex="-1" aria-labelledby="exportMapModal"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exportMapModalLabel">Export Map Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Export Preview</h6>
+                <canvas id="exportMapPreview" style="max-width:100%;max-height:50vh;display:block;margin:10px auto"></canvas>
+                <div class="form-group">
+                    <div id="ExportFileName" class="d-flex mb-2">
+                        <!-- On the following line, pattern="[^\\/:\x22*?<>|]+" replaces invalid characters from filename with underscore -->
+                        <input type="search" class="form-control" id="mapExportFileName" placeholder="Enter Export File Name" pattern="[^\\/:\x22*?<>|]+">
+                        &nbsp;
+                        @{
+                            List<SelectListItem> fileExtensionList = new() {
+                                new SelectListItem { Text = "PNG", Value = "png", Selected = true },
+                                new SelectListItem { Text = "JPEG", Value = "jpeg" },
+                                new SelectListItem { Text = "GIF", Value = "gif" }
+                            };
+                        }
+                        @Html.DropDownList("FileExtensions", fileExtensionList, new { @class = "form-select small adjusted-width", @id = "mapExportFileExtension" })
+                        &nbsp;
+                        <button type="button" class="btn-primary btn adjusted-width" id="export-map-btn">Export</button>
+                    </div>
+                    <span id="validationFileName" class="text-danger" style="display:none;padding-left: 10px;">Export File Name is required.</span>
+                    <br />                    
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

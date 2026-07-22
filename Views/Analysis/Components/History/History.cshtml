@@ -1,0 +1,8 @@
+﻿@using SCALE.Views.Analysis.Components.History;
+@model HistoryViewComponent
+
+@if (Model.AnalysesHistory != null && Model.AnalysesHistory.Any())
+{
+    @Html.DropDownListFor(model => model.AnalysisHistory, Model.AnalysesHistory, new {@class="form-select small", @id="analyses-field", @style="margin-bottom:10px;"})
+    <span asp-validation-for="AnalysisHistory" class="text-danger"></span>
+}

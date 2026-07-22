@@ -1,0 +1,61 @@
+﻿@model AnalysisViewModel
+<div class="flex-fill">
+    <div class="dropdown d-flex">
+        <button class="btn btn-outline-primary dropdown-toggle col mb-2" id="study-area-text" type="button" data-bs-toggle="dropdown" aria-expanded="true">
+            @if (Model.Geography == CohortTool.Core.Models.Decoration.ShapeType.County)
+                @Html.Raw("No Counties Selected")
+            else
+                @Html.Raw("No Tracts Selected")
+        </button>
+        <ul class="dropdown-menu dropdown-menu-studyarea" id="study-area-options">
+            @foreach (var item in Model.StudyAreaOptions)
+            {
+                var state = item.Key;
+                var geoid = state.Attributes["Geoid"];
+                var isStateCheck = Model.StudyAreaStates.Count == 0 ? false : Model.StudyAreaStates.Contains(geoid);            
+                <li class="state-options nest-parent">
+                        <a class="dropdown-item" href="#">
+                            <input class="form-check-input state-study-area" type="checkbox" id="@geoid-area" value="@geoid" name="StudyAreaStates"
+                                    checked="@isStateCheck" />
+                            <b><label class="form-check-label">@state.Attributes["Name"]</label></b>
+                            <span class="caret"></span>
+                        </a>
+                        <ul class="nested">
+                                @foreach (var county in item.Value)
+                                {
+                                    var countyGeoid = county.Key.Attributes["Geoid"];
+                                    var isCountyCheck = Model.StudyAreaCounties.Count == 0 ? false : Model.StudyAreaCounties.Contains(countyGeoid);
+                                <li class="nest-parent county-list" style="list-style-type: none;">
+                                    <a class="dropdown-item" href="#">
+                                        <input class="form-check-input county-study-area" type="checkbox" id="@countyGeoid-area" value="@countyGeoid" name="StudyAreaCounties" checked="@isCountyCheck" />
+                                        <label class="form-check-label">@county.Key.Attributes["Name"]</label>
+                                        <span class="caret county-caret" style="display: none"></span>
+                                    </a>
+
+                                    <ul class="nested">
+                                            @foreach (var tract in county.Value)
+                                            {
+                                                var tractGeoid = tract.Attributes["Geoid"];
+                                                var isTractCheck = Model.StudyAreaTracts.Count == 0 ? false : Model.StudyAreaTracts.Contains(tractGeoid);
+
+                                            <li class="tract-list" style="list-style-type: none;">
+                                                <a class="dropdown-item" href="#">
+                                                    <input class="form-check-input tract-study-area" type="checkbox" id="@tractGeoid-tract" value="@tractGeoid" name="StudyAreaTracts" checked="@isTractCheck" />
+                                                    <label class="form-check-label">@tract.Attributes["Name"]</label>
+                                                </a>
+                                            </li>
+                                            }
+                                    </ul>
+                                </li>
+                                }
+                        </ul>
+                    </li>
+               
+            }
+        </ul>
+    </div>
+    <div class="d-flex">
+        <button class="btn btn-secondary btn-row-first" id="select-all" type="button">Reset Selection</button>
+    </div>
+    <span asp-validation-for="StudyAreaCounties" class="text-danger" id="StudyAreaSelection-error"></span>
+</div>

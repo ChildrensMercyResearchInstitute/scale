@@ -1,0 +1,24 @@
+﻿
+@model AnalysisViewModel
+@using CohortTool.Core.Models.Decoration;
+<div class="flex-fill">
+    <div class="d-flex align-items-center">
+        <div class="mb-2 d-flex btn-group col">
+            @foreach (var geographyOption in Model.GeographyOptions)
+            {
+                @Html.RadioButtonFor(model => model.Geography, geographyOption, new {@class="btn-check btn-secondary", @id=geographyOption + "-id"})
+                <label class="btn btn-outline-primary col" for="@geographyOption-id">
+                    @if (geographyOption.Equals(ShapeType.County))
+                    {
+                        @Html.Raw("Counties")
+                    }
+                    else if (geographyOption.Equals(ShapeType.CensusTract))
+                    {
+                        @Html.Raw("Tracts")
+                    }
+                </label>
+            }
+        </div>
+    </div>
+    <span asp-validation-for="Geography" class="text-danger"></span>
+</div>

@@ -1,0 +1,31 @@
+﻿@using CohortTool.Models.Configuration;
+@{
+    ViewData["Title"] = "User Status Page";
+}
+
+@model AuthorizationFailureViewModel
+<div style="height: fit-content; width: 100%;">
+
+    @if (Model.IsAdminAccessAttempt)
+    {
+        <h2>Access Denied</h2>
+        <div class="alert alert-danger">
+            Adminstrative access is required for this page, and has not been granted to the current user. <br>
+            To request access, @Company.SupportContactInformation
+        </div>
+    }
+    else
+    {
+        <h2>You currently don't have access to SCALE.</h2>
+        <div class="alert alert-success">
+            If you need technical assistance with any of the SCALE tool, enter a ServiceNow ticket by following these steps: <br>
+            <ul>
+                <li>Select Something's broken.</li>
+                <li>In the Is the issue related to section, be sure to indicate "Software".</li>
+                <li>In the Software Type section indicate "Non-Clinical Application".</li>
+                <li>In the field where it asks you to Please select the Non-Clinical Application type and then select the application name such as “SCALE” in the space provided.</li>
+                <li>The ticket will be routed to Research Informatics.</li>
+            </ul>            
+        </div>
+    }
+</div>

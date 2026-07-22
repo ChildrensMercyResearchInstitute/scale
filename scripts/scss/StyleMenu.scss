@@ -1,0 +1,146 @@
+﻿
+
+.style-menu {
+    overflow: hidden;
+    width: 80px;
+    height: 32px;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #FFFFFF;
+}
+
+.style-menu-expanding {
+    overflow: hidden;
+    transition: height .35s ease, width .35s ease;
+}
+
+.style-menu-expanding .style-menu-content {
+    overflow: hidden;
+}
+
+.style-menu-expanded {
+    overflow-x: hidden;
+    width: 200px !important;
+    height: 350px !important;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #FFFFFF;
+}
+
+.style-menu-btn {
+    width: 100%;
+    height: 30px;
+    border: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.style-menu-expanded .style-menu-btn {
+    justify-content: flex-start;
+}
+
+.style-menu-title {
+    height: 30px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.style-menu .style-menu-title{
+    visibility: hidden;
+    width: 0;
+}
+
+.style-menu-content {
+    overflow: hidden;
+    flex: 1 0 auto;
+    border: 1px solid #dee2e6;
+    gap: .25em;
+    padding: .5em;
+}
+
+.style-menu-btn-image {
+    height: 25px;
+    width: 25px;
+    background: url(../icons/paintbrush.svg) no-repeat center;
+    background-size: 25px;
+}
+
+.style-menu-expanded .style-menu-btn-image {
+    height: 25px;
+    width: 25px;
+    background: url(../icons/close-menu.svg) no-repeat center;
+    background-size: 15px;
+}
+
+.style-menu-label {
+    margin: 2px 6px 2px 0;
+}
+
+.style-menu-expanded .style-menu-label {
+    display: none;
+}
+
+.color-picker {
+    gap: .25em;
+    align-items: baseline;
+}
+
+.color-picker-invert {
+    align-items: center;
+    height: 30px;
+    gap: 10px;
+}
+
+.color-picker-btn {
+    width: 100%;
+    border: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25em;
+}
+
+.color-picker-dropdown {
+    padding: 0;
+}
+
+.color-picker-dropdown li {
+    padding: 5px;
+}
+
+.color-picker-label {
+    display: flex;
+    margin: 0;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.color-swatch {
+    height: 25px;
+    border: 1px solid #dee2e6;
+}
+
+.color-indicator {
+    height: 20px;
+    width: 20px;
+}
+
+.mirror-checkbox-container {
+    align-items: center;
+    height: 30px;
+    gap: 10px;
+}
+
+.mirror-checkbox {
+
+}
+
+.data-precision-btn {
+    width: 100%;
+    border: 1px solid #dee2e6;
+}

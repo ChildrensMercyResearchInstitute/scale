@@ -1,0 +1,110 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>..\GeoMarker.Frontiers</DockerfileContext>
+	<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+	<Configurations>Debug;Release;local.scale.etl</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="OpenAPIs\geocode_swagger.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="scripts\Compass.ts" />
+    <None Remove="scripts\ExportButton.ts" />
+    <None Remove="scripts\HelpInfo.ts" />
+    <None Remove="scripts\models\StylePreferences.ts" />
+    <None Remove="scripts\StyleMenu.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="scripts\scss\site.scss" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\icons\fullscreen-exit.svg" />
+    <None Include="wwwroot\icons\fullscreen.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <OpenApiReference Include="OpenAPIs\geocode_swagger.json" ClassName="GeoMarkerClient" CodeGenerator="NSwagCSharp" Namespace="SCALE.Models.Clients" Options="/UseHttpRequestMessageCreationMethod:true /ClientBaseClass:AuthenticationClient" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="LinqKit" Version="1.3.0" />
+	<PackageReference Include="Microsoft.Extensions.ApiDescription.Client" Version="8.0.8">
+	  <PrivateAssets>all</PrivateAssets>
+	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	</PackageReference>
+	<PackageReference Include="OpenIddict.AspNetCore" Version="5.8.0" />
+    <PackageReference Include="CsvHelper" Version="33.0.1" />
+    <PackageReference Include="FluentValidation" Version="11.9.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.8" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.0.1" />
+    <PackageReference Include="Microsoft.Identity.Web.UI" Version="3.1.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Clients.ActiveDirectory" Version="5.3.0" />
+	<PackageReference Include="Pomelo.EntityFrameworkCore.MySql.NetTopologySuite" Version="8.0.2" />
+    <PackageReference Include="NetTopologySuite.Core" Version="1.15.3" />
+    <PackageReference Include="NetTopologySuite.IO.Esri.Shapefile" Version="1.1.0" />
+    <PackageReference Include="NetTopologySuite.IO.GeoJSON" Version="4.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Quartz" Version="3.13.0" />
+    <PackageReference Include="Quartz.Extensions.Hosting" Version="3.13.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.7.3" />
+    <PackageReference Include="NSwag.ApiDescription.Client" Version="14.1.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SCALE.Core\SCALE.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TypeScriptCompile Include="scripts\Compass.ts" />
+    <TypeScriptCompile Include="scripts\ExportButton.ts" />
+    <TypeScriptCompile Include="scripts\models\StylePreferences.ts" />
+    <TypeScriptCompile Include="scripts\HelpInfo.ts" />
+    <TypeScriptCompile Include="scripts\StyleMenu.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources\Messages.Designer.cs">
+      <DependentUpon>Messages.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Messages.resx">
+      <LastGenOutput>Messages.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="node --version" ContinueOnError="true">
+      <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+    </Exec>
+    <Exec Condition="'$(ErrorCode)' == '0'" Command="if $(ConfigurationName) == Debug (&#xD;&#xA;  npm run build&#xD;&#xA;) ELSE (&#xD;&#xA;  npm run release&#xD;&#xA;)" />
+  </Target>
+
+  <ItemGroup>
+    <_StaticWebAssetEmbeddedProjectConfigurationCanonicalMetadata Remove="VERSION" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_StaticWebAssetProjectConfigurationCanonicalMetadata Remove="VERSION" />
+  </ItemGroup>
+
+
+</Project>

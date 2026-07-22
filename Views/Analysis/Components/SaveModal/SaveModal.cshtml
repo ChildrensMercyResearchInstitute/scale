@@ -1,0 +1,92 @@
+﻿@model AnalysisViewModel
+<div class="modal fade" id="saveModal" tabindex="-1" aria-labelledby="saveModal"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="saveModallLabel">Save Analysis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+
+                    @{
+                        var toggleAnalysisName = "display: none !important";
+                        var toggleAnalysisUpdateButton = "display: none";
+                        var toggleAnalysisNew = "display: none";
+                        if (Model.Analyses.Count < 5 || !String.IsNullOrEmpty(Model.Name))
+                        {                            
+                            toggleAnalysisName = "";
+                            toggleAnalysisNew = "";
+                        }
+
+                        if (!@String.IsNullOrEmpty(Model.Name))
+                        {
+                            toggleAnalysisUpdateButton = "";
+
+                            if (Model.Analyses.Count >= 5)
+                            {
+                                toggleAnalysisNew = "display: none";
+
+                            }
+                        }                        
+
+                    }                    
+                       
+                    <div id="AnalysisName" class="d-flex mb-2" style="@toggleAnalysisName">
+                        <input type="hidden" class="form-control" name="CurrentAnalysisId" asp-for="CurrentAnalysisId" value=@Model.CurrentAnalysisId>
+                        <input type="search" class="form-control" name="Name" asp-for="Name" placeholder="Enter Analysis Name"> 
+                        &nbsp;
+                        <button type="button" class="btn-primary btn adjusted-width" id="save-user-state-btn" style="@toggleAnalysisNew">Save New</button>
+                        &nbsp;                       
+                        <button type="button" class="btn-primary btn adjusted-width" id="update-user-state-btn" style="@toggleAnalysisUpdateButton">Update</button>
+                        
+                    </div>
+                    <span id="ValidationName" class="text-danger" style="display:none;padding-left: 10px;">Analysis Name is required.</span>
+                    <br />                    
+
+                    @if (Model.Analyses?.Count > 0)
+                    {
+                        <table class="table" id="AnalysesTable">
+                            <thead>
+                                <tr>
+                                    <th>Analysis Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Analyses)
+                                {
+                                    @if (!item.Value.Equals(Model.Name))
+                                    {
+                                        <tr id="@item.Key">
+                                            <td>@item.Value</td>
+                                            <td>    
+                                                <a class="btn btn-sm btn-danger analysis-state" data-id="@item.Key" data-name="@item.Value" style="cursor:pointer">
+                                                   <img src="~/icons/trash.svg"/> Delete
+                                                </a>                                            
+                                            </td>
+                                        </tr>
+                                    }else
+                                    {
+                                        <tr id="@item.Key">
+                                            <td>@item.Value (Current Analysis)</td>
+                                            <td></td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    }
+
+                </div>
+
+                <i>Note: Currently you can only save five analyses. You have to delete an existing analysis to add a new one. </i>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+﻿
+.legend-title {
+    background-color: #FFFFFF !important;
+    box-shadow: unset !important;
+    border-bottom: 1px solid gray;
+    width: 100%;
+}
+
+.legend-title-content {
+    width: 150px;
+}
+
+.legend-entry {
+    width: 35px;
+    height: 15px;
+}
+
+.legend-entry-top {
+    width: 35px;
+    height: 15px;
+}
+
+.legend-col {
+    font-size: 12px;
+    padding-left: 0;
+}
+
+.no-flex-wrap {
+    flex-wrap: nowrap;
+}

@@ -1,0 +1,91 @@
+﻿@using CohortTool.Core.Models.Entities.Enumerations;
+@model AnalysisViewModel
+<div class="d-flex flex-column">
+    <div class="btn-group dropend">
+        <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            Cohort Map Layers
+        </button>
+        <div class="dropdown-menu dropdown-menu-layers p-2">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="show-data-points-cohort-map" asp-for="@Model.ShowCohortDataPoints" />
+                <label class="form-check-label col" for="show-data-points-cohort-map">
+                    Address Points\Heat Map
+                </label>
+            </div>
+            <hr class="dropdown-divider">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="show-geos-cohort-map" asp-for="@Model.ShowCohortGeographies" />
+                <label class="form-check-label col" for="show-geos-cohort-map">
+                    Geographies
+                </label>
+            </div>
+            <hr class="dropdown-divider">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="show-geo-data-cohort-map" asp-for="@Model.ShowCohortGeographyData" />
+                <label class="form-check-label col" for="show-geo-data-cohort-map">
+                    Geography Data
+                </label>
+            </div>
+            <hr class="dropdown-divider">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="show-state-cohort-map" asp-for="@Model.ShowCohortStateOutline" />
+                <label class="form-check-label col" for="show-state-cohort-map">
+                    State Outlines
+                </label>
+            </div>
+
+            <hr class="dropdown-divider hr-thickness">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="cohort-count-checkbox" asp-for="@Model.CohortStylePreferences.CohortAltFlag" />
+                <label class="form-check-label col" for="cohort-count-checkbox">
+                    Show Cohort Count
+                </label>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.WorkflowStep > WorkflowStep.AnalysisTypeInput)
+    {
+        <div class="btn-group dropend mt-2">
+            <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                Comparison Map Layers
+            </button>
+            <div class="dropdown-menu dropdown-menu-layers p-2">
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="show-data-points-context-map" asp-for="@Model.ShowContextDataPoints" />
+                    <label class="form-check-label col" for="show-data-points-context-map">
+                        Address Points\Heat Map
+                    </label>
+                </div>
+                <hr class="dropdown-divider">
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="show-geos-context-map" asp-for="@Model.ShowContextGeographies" />
+                    <label class="form-check-label col" for="show-geos-context-map">
+                        Geographies
+                    </label>
+                </div>
+                <hr class="dropdown-divider">
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="show-geo-data-context-map" asp-for="@Model.ShowContextGeographyData" />
+                    <label class="form-check-label col" for="show-geo-data-context-map">
+                        Geography Data
+                    </label>
+                </div>
+                <hr class="dropdown-divider">
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="show-intersection-context-map" asp-for="@Model.ShowContextDataPointIntersection" />
+                    <label class="form-check-label col" for="show-intersection-context-map">
+                        Geographies with Cohort Members Outline
+                    </label>
+                </div>
+                <hr class="dropdown-divider">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="show-state-context-map" asp-for="@Model.ShowContextStateOutline" />
+                    <label class="form-check-label col" for="show-state-context-map">
+                        State Outlines
+                    </label>
+                </div>
+            </div>
+        </div>
+    }
+</div>

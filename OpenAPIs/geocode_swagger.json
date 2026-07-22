@@ -1,0 +1,205 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "GeoMarker API Gateway",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/GeoMarker/GetGeocodesResult": {
+      "post": {
+        "tags": [
+          "GeoCodeApi"
+        ],
+        "summary": "POST GetGeocodesResult - Get the result of an asynchronous geocoding operation.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeGaussAsyncRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Server Error"
+          }
+        }
+      }
+    },
+    "/api/GeoMarker/GetGeoMarkerRequests": {
+      "get": {
+        "tags": [
+          "Geocode"
+        ],
+        "summary": "GetGeoMarkerRequests API will get user requests by user email id.",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "description": "Should not be empty or null.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GeoMarkerRequests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserRequest"
+                  }
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No records were successfully processed."
+          },
+          "400": {
+            "description": "The request was improperly formatted."
+          },
+          "401": {
+            "description": "The request was not authorized."
+          },
+          "500": {
+            "description": "An unexpected error has occurred."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CommandStatus": {
+        "enum": [
+          "Processing",
+          "Rejected",
+          "Success",
+          "Failure",
+          "Duplicate",
+          "Queued",
+          "Removed",
+          "Requested",
+          "Unknown"
+        ],
+        "type": "string"
+      },
+      "DeGaussAsyncRequest": {
+        "required": [
+          "guid"
+        ],
+        "type": "object",
+        "properties": {
+          "guid": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserRequest": {
+        "type": "object",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "nullable": true
+          },
+          "userId": {
+            "type": "string",
+            "nullable": true
+          },
+          "inputFileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "outputFileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestType": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestSubType": {
+            "type": "string",
+            "nullable": true
+          },
+          "site": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "uploadDateTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/CommandStatus"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "geocodedAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "nextRequest": {
+            "type": "string",
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+     
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "openIdConnect",
+        "description": "AzureAD Oauth Authorization"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}

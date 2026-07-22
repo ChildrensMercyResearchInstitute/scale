@@ -1,0 +1,35 @@
+﻿@using CohortTool.Core.Models.Entities.Enumerations
+@model AnalysisViewModel
+
+<div class="flex-fill">
+    @Html.DropDownListFor(model => model.SelectedDataSource, new SelectList(Model.DataSourceOptions, "Value", "Display", Model.SelectedDataSource), "Select Data Source", new {@class="form-select small mb-2", @id="geomarker-fileselection"})
+    <span asp-validation-for="SelectedDataSource" class="text-danger"></span>
+
+    @{
+        var styleFileUploadInput = "display:none";
+
+        if (Model.SelectedDataSource == "Manual_File_Upload")
+        {
+            styleFileUploadInput = "";
+        }
+    }
+
+    <div id="file-upload" class="d-flex-hideable align-items-center mb-2" style="@styleFileUploadInput">
+        <input type="file" asp-for="File" class="form-control" accept=".csv" />
+        <img src="~/icons/circle-i-blue.svg" class="info-tooltip ms-2" data-toggle="tooltip" title="File must have headers lat and lon." />
+    </div>
+    <span asp-validation-for="File" class="text-danger" id="File-error">@Model.FileErrorMessage</span>
+    @if (Model.FileMetaData != null && Model.FileMetaData.FileErrors.Count != 0)
+    {
+        <div class="d-flex mb-2 .mt-2">
+            <span class="text-danger" id="file-content-error">
+                There @(Model.FileMetaData.FileErrors.Count == 1 ? "is 1 error" : $"are {Model.FileMetaData.FileErrors.Count} errors") in the analysis input file.
+            </span>
+        </div>
+    }
+
+    @if (Model.FileMetaData != null && Model.FileMetaData.FileErrors.Count != 0)
+    {
+        <a href="javascript:void(0)" data-bs-target="#fileContentErrorModal" data-bs-toggle="modal">Click here for more details.</a>
+    }
+</div>

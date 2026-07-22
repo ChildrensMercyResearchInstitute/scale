@@ -1,0 +1,120 @@
+﻿@model AdminViewModel
+@{
+    ViewData["Title"] = "Admin Stats";
+}
+<div class="shadow-lg p-3 mb-5 bg-white rounded container-md">
+    <h3 class="text-center">SCALE Admin Stats</h3>
+    <hr />
+    <form name="adminFilter" id="geoMarkerForm" method="post">
+        <div class="row p-1">
+            <div class="col-2 admin-stats-col">
+                <label>Uploaded Start Date</label>
+                <input type="date" class="form-control" asp-for="StartDate">
+                @Html.ValidationMessage("StartDate", null, new { @class = "text-danger" })
+            </div>
+            <div class="col-2 admin-stats-col">
+                <label>Uploaded End Date</label>
+                <input type="date" class="form-control" asp-for="EndDate">
+                @Html.ValidationMessage("EndDate", null, new { @class = "text-danger" })
+            </div>
+            <div class="col-2 admin-stats-col">
+                <label>User Ids</label>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true">
+                        @Model.UserIds.Count Selected
+                    </button>
+                    <ul class="dropdown-menu">
+                        @if (Model.UserIdOptions.Count > 0)
+                        {
+                            <a class="dropdown-item" href="#">
+                                <input class="form-check-input" type="checkbox" id="selectall" value="selectall" checked="@Model.UserIdOptions.Count.Equals(Model.UserIds.Count)" />
+                                <label class="form-check-label">Select All</label>
+                            </a>
+                        }
+                        @foreach (var id in Model.UserIdOptions)
+                        {
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <input class="form-check-input" type="checkbox" id="@id" value="@id" name="UserIds" checked="@Model.UserIds.Contains(id)" />
+                                    <label class="form-check-label">@id</label>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-2 admin-stats-col">
+                <label>Geography Types</label>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true">
+                        @Model.GeographyTypes.Count Selected
+                    </button>
+                    <ul class="dropdown-menu">
+                        @foreach (var type in Model.GeographyTypeOptions)
+                        {
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <input class="form-check-input" type="checkbox" id="@type" value="@type" name="GeographyTypes" checked="@Model.GeographyTypes.Contains(type)" />
+                                    <label class="form-check-label">@type</label>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-2 admin-stats-col">
+                <label>Analysis Types</label>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="true">
+                        @Model.AnalysisTypes.Count Selected
+                    </button>
+                    <ul class="dropdown-menu">
+                        @foreach (var type in Model.AnalysisTypeOptions)
+                        {
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <input class="form-check-input" type="checkbox" id="@type" value="@type" name="AnalysisTypes" checked="@Model.AnalysisTypes.Contains(type)" />
+                                    <label class="form-check-label">@type</label>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col flex-grow" style="margin-top: 24px;">
+                <div id="submitDiv" style="text-align: center">
+                    <button type="submit" class="btn-primary btn" style="width: 100%;" id="submitScaleForm">Filter</button>
+                </div>
+                <div id="loadingDiv" style="display: none;">
+                    <button class="btn btn-primary" type="button" id="loadingConnect" disabled="">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="sr-only">Loading...</span>
+                    </button>
+                </div>
+            </div>
+        </div><br />
+    </form>
+    <br />
+    @await Component.InvokeAsync("StatsTable", new { model = Model })
+
+    <script>
+        $(".dropdown-item").on("click", function (e) {
+            if (e.target == this || $(e.target).hasClass("form-check-label")) {
+                let $checkbox = $(this).find("input")
+                $checkbox.prop("checked", !$checkbox.prop("checked")).trigger("change")
+                e.stopPropagation();
+            }
+        })
+
+        $(".form-check-input").on("change", function () {
+            let dropdown = $(this).closest(".dropdown-menu")
+            if ($(this).val() === "selectall") {
+                dropdown.find("input").not(this).prop("checked", $(this).prop("checked"))
+            }
+            let totalCheckboxes = dropdown.find(".form-check-input").not("#selectall").length
+            let selectedCheckboxes = dropdown.find(".form-check-input:checked").not("#selectall").length
+            dropdown.find("#selectall").prop("checked", totalCheckboxes === selectedCheckboxes)
+            dropdown.siblings(".dropdown-toggle").text(selectedCheckboxes + " Selected")
+        })
+    </script>
+</div>

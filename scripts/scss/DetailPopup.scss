@@ -1,0 +1,42 @@
+﻿
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    height: 200px;
+    padding: 0!important;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+}
+
+
+.popup-inner-content {
+    flex: 1 0 auto;
+    padding: 15px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-popup-confirm {
+    height: 50px;
+    flex: 1 0 auto;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top: solid 1px gray;
+}
+
+.btn-popup-dismiss {
+    height: 50px;
+    flex: 1 0 auto;
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top: solid 1px gray;
+}

@@ -1,0 +1,35 @@
+﻿
+.export-btn {
+    width: 25px;
+    height: 25px;
+    display: contents;
+    border: 0;
+    background-color: white;
+}
+
+.export-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.export-btn svg:hover {
+    background-color: lightgrey;
+}
+
+.right-dropdown {
+    inset: auto!important;
+    right: 0.5em!important;
+    transform: none!important;
+}
+
+.dropdown-hidden-item {
+    height: 0;
+    padding: 0;
+    margin: 0;
+    visibility: hidden;
+}
+
+.exporting {
+    display: none;
+    color: darkgrey;
+}

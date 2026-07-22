@@ -1,0 +1,8 @@
+﻿
+@model AnalysisViewModel
+<div class="flex-fill">
+    <div class="d-flex align-items-center mb-2">
+        @Html.DropDownListFor(model => model.Demographics, Model.DemographicOptions, "Select Analysis Type", new {@class="form-select small", @id="demographics-field"})
+    </div>
+    <span asp-validation-for="Demographics" class="text-danger"></span>
+</div>

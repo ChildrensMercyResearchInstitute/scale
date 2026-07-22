@@ -1,0 +1,66 @@
+﻿
+
+.progress-node-wrapper-offset {
+    position: relative;
+    width: 2.5rem;
+    padding-bottom: 0.25rem!important;
+    background-color: #FFFFFF;
+    z-index: 6;
+}
+
+.progress-node {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: .5rem;
+    margin-right: .5rem;
+    border: 0.25rem solid #41B6E6;
+    border-radius: 100%;
+    z-index: 6;
+    background-color: #FFFFFF;
+}
+
+.progress-node-checked {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: .5rem;
+    margin-right: .5rem;
+    border: 0.25rem solid #41B6E6;
+    border-radius: 100%;
+    z-index: 6;
+    background-color: #41B6E6;
+}
+
+.progress-node-disabled {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: .5rem;
+    margin-right: .5rem;
+    border: 0.25rem solid #999;
+    border-radius: 100%;
+    z-index: 6;
+    background-color: #FFFFFF;
+}
+
+.progress-node-filler {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #F7F8F9;
+}
+
+.progress-line {
+    position: absolute;
+    width: .25rem;
+    height: 100%;
+    margin-top: .5rem;
+    margin-left: 1.4rem;
+    background-color: #41B6E6;
+    z-index: 1;
+}
+
+.text-disabled {
+    color: #999;
+}

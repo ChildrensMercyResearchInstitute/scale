@@ -1,0 +1,23 @@
+export class EthnicOrigin {
+    total: number = undefined;
+    notHispanicOrLatino: number = undefined;
+    notHispanicOrLatinoWhiteAlone: number = undefined;
+    notHispanicOrLatinoBlackOrAfricanAmericanAlone: number = undefined;
+    notHispanicOrLatinoAmericanIndianAndAlaskaNativeAlone: number = undefined;
+    notHispanicOrLatinoAsianAlone: number = undefined;
+    notHispanicOrLatinoNativeHawaiianAndOtherPacificIslanderAlone: number = undefined;
+    notHispanicOrLatinoSomeOtherRaceAlone: number = undefined;
+    notHispanicOrLatinoTwoOrMoreRaces: number = undefined;
+    notHispanicOrLatinoTwoRacesIncludingSomeOtherRace: number = undefined;
+    notHispanicOrLatinoTwoRacesExcludingSomeOtherRace: number = undefined;
+    hispanicOrLatino: number = undefined;
+    hispanicOrLatinoWhiteAlone: number = undefined;
+    hispanicOrLatinoBlackOrAfricanAmericanAlone: number = undefined;
+    hispanicOrLatinoAmericanIndianAndAlaskaNativeAlone: number = undefined;
+    hispanicOrLatinoAsianAlone: number = undefined;
+    hispanicOrLatinoNativeHawaiianAndOtherPacificIslanderAlone: number = undefined;
+    hispanicOrLatinoSomeOtherRaceAlone: number = undefined;
+    hispanicOrLatinoTwoOrMoreRaces: number = undefined;
+    hispanicOrLatinoTwoRacesIncludingSomeOtherRace: number = undefined;
+    hispanicOrLatinoTwoRacesExcludingSomeOtherRace: number = undefined;
+}

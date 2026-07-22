@@ -1,0 +1,558 @@
+﻿@using CohortTool.Core.Models.Decoration;
+@using CohortTool.Core.Models.Entities.Enumerations;
+@model AnalysisViewModel
+@using static CohortTool.Models.AnalysisViewModel
+@{
+    ViewData["Title"] = "Analysis";
+}
+<div class="container-fluid pagewrapper">
+    <div class="d-flex pagewrapper">
+        <div class="d-flex px-0 sidebar-wrapper">
+            <div class="d-flex sidebar-collapse">
+                <a href="#" id="visible-sidebar" data-bs-target="#sidebar" data-bs-toggle="collapse" class="rounded-3 text-decoration-none align-self-start flex-column">
+                    <div style="-webkit-transform: rotate(-90deg);">
+                        <img src="~/icons/caret-up-fill.svg" class="nav-caret" />
+                    </div>
+                </a>
+                <a href="#" id="hidden-sidebar" data-bs-target="#sidebar" data-bs-toggle="collapse" class="rounded-3 text-decoration-none align-self-center flex-column ">
+                    <div style="-webkit-transform: rotate(-90deg);">
+                        <img src="~/icons/caret-down-fill.svg" class="nav-caret" />
+                    </div>
+                </a>
+            </div>
+            <div id="sidebar" class="collapse collapse-horizontal show flex-fill">
+                <div id="sidebar-nav" class="list-group border-0 rounded-0 text-sm-start">
+                    <form id="selectForm" method="post" enctype="multipart/form-data" class="sidebar-content d-flex flex-column">
+                        <input id="WorkflowStep" name="WorkflowStep" value="@Model.WorkflowStep" type="hidden" />
+                        <input id="LastUpdatedWorkflowStep" name="LastUpdatedWorkflowStep" value="@Model.LastUpdatedWorkflowStep" type="hidden" />
+                        <div class="accordion">
+                            @{
+                                var analysisInputShouldShow = (ViewData.ModelState["File"]?.Errors.Count ?? 0) > 0 ||
+                                                              (ViewData.ModelState["File.ContentType"]?.Errors.Count ?? 0) > 0 ||
+                                                              Model.FileMetaData != null && Model.FileMetaData.FileErrors.Count != 0;
+                                var analysisInputStyle = "accordion-collapse collapse accordion-content";
+                                var analysisInputButtonStyle = "accordion-button accordion-button-secondary";
+
+                                if (analysisInputShouldShow || Model.WorkflowStep <= WorkflowStep.AnalysisInput)
+                                {
+                                    analysisInputStyle += " show";
+
+                                    if (Model.WorkflowStep <= WorkflowStep.AnalysisInput)
+                                    {
+                                        analysisInputStyle += " z-6";
+                                        analysisInputButtonStyle += " pb-0";
+                                    }
+                                }
+                                else
+                                    analysisInputButtonStyle += " collapsed";
+                            }
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <button class="@analysisInputButtonStyle" type="button" data-bs-toggle="collapse" data-bs-target="#analysis-input-accordion-item">
+                                        @if (Model.WorkflowStep <= WorkflowStep.AnalysisInput)
+                                        {
+                                            <div class="progress-node-wrapper-offset">
+                                                <div class="progress-node"> </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="progress-node-checked"> </div>
+                                        }
+                                        <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Select a file from GeoMarker or select Manual Upload." />
+                                        Analysis Input
+                                    </button>
+                                </div>
+                                <div class="@analysisInputStyle" id="analysis-input-accordion-item">
+                                    <div class="accordion-body p-0 pt-2 d-flex">
+                                        @if (Model.WorkflowStep > WorkflowStep.AnalysisInput)
+                                        {
+                                            <div class="progress-node-filler"> </div>
+                                        }
+                                        <partial name="_AnalysisInput" model=@Model />
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.WorkflowStep >= WorkflowStep.GeographyInput)
+                            {
+                                var geographyInputShouldShow = (ViewData.ModelState["Geography"]?.Errors.Count ?? 0) > 0 || Model.Geography == null;
+                                var geographyInputStyle = "accordion-collapse collapse accordion-content";
+                                var geographyInputButtonStyle = "accordion-button accordion-button-secondary";
+
+                                if (geographyInputShouldShow || Model.WorkflowStep == WorkflowStep.GeographyInput)
+                                {
+                                    geographyInputStyle += " show";
+
+                                    if (Model.WorkflowStep == WorkflowStep.GeographyInput)
+                                    {
+                                        geographyInputStyle += " z-6";
+                                        geographyInputButtonStyle += " pb-0";
+                                    }
+                                }
+                                else
+                                    geographyInputButtonStyle += " collapsed";
+
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="@geographyInputButtonStyle" type="button" data-bs-toggle="collapse" data-bs-target="#geography-input-accordion-item">
+                                            @if (Model.WorkflowStep == WorkflowStep.GeographyInput)
+                                            {
+                                                <div class="progress-node-wrapper-offset">
+                                                    <div class="progress-node"> </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="progress-node-checked"> </div>
+                                            }
+                                            <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Show either Counties or Census Tracts layers. Select a geography for initial study area selection and summary. Then switch geographies as needed to analyze the data at a different spatial scale within the study area." />
+                                            Geography Input
+                                        </button>
+                                    </div>
+                                    <div class="@geographyInputStyle" id="geography-input-accordion-item">
+                                        <div class="accordion-body p-0 pt-2 d-flex">
+                                            @if (Model.WorkflowStep != WorkflowStep.GeographyInput)
+                                            {
+                                                <div class="progress-node-filler"> </div>
+                                            }
+                                            <partial name="_GeographyInput" model=@Model />
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="accordion-button accordion-button-no-progress accordion-button-disabled accordion-button-secondary" type="button">
+                                            <div class="progress-node-wrapper-offset">
+                                                <div class="progress-node-disabled"></div>
+                                            </div>
+                                            <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Show either Counties or Census Tracts layers. Select a geography for initial study area selection and summary. Then switch geographies as needed to analyze the data at a different spatial scale within the study area." />
+                                            <span class="text-disabled">Geography Input</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.WorkflowStep >= WorkflowStep.StudyAreaSelection)
+                            {
+                                var studyAreaInputShouldShow = (ViewData.ModelState["StudyAreaCounties"]?.Errors.Count ?? 0) > 0;
+                                var studyAreaInputStyle = "accordion-collapse collapse accordion-content";
+                                var studyAreaInputButtonStyle = "accordion-button accordion-button-secondary";
+
+                                if (studyAreaInputShouldShow || Model.WorkflowStep == WorkflowStep.StudyAreaSelection)
+                                {
+                                    studyAreaInputStyle += Model.WorkflowStep == WorkflowStep.StudyAreaSelection ? " show z-6" : " show";
+                                    studyAreaInputButtonStyle += " pb-0";
+                                }
+                                else
+                                    studyAreaInputButtonStyle += " collapsed";
+
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="@studyAreaInputButtonStyle" type="button" data-bs-toggle="collapse" data-bs-target="#study-area-selection-accordion-item">
+                                            @if (Model.WorkflowStep == WorkflowStep.StudyAreaSelection)
+                                            {
+                                                <div class="progress-node-wrapper-offset">
+                                                    <div class="progress-node"> </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="progress-node-checked"> </div>
+                                            }
+                                            <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Select geographies to narrow down the data being shown." />
+                                            Study Area Selection
+                                        </button>
+                                    </div>
+                                    <div class="@studyAreaInputStyle" id="study-area-selection-accordion-item">
+                                        <div class="accordion-body p-0 pt-2 d-flex">
+                                            @if (Model.WorkflowStep != WorkflowStep.StudyAreaSelection)
+                                            {
+                                                <div class="progress-node-filler"> </div>
+                                            }
+                                            <partial name="_StudyAreaSelection" model=@Model />
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="accordion-button accordion-button-no-progress accordion-button-disabled accordion-button-secondary" type="button">
+                                            <div class="progress-node-wrapper-offset">
+                                                <div class="progress-node-disabled"></div>
+                                            </div>
+                                            <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Select geographies to narrow down the data being shown." />
+                                            <span class="text-disabled">Study Area Selection</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.WorkflowStep >= WorkflowStep.AnalysisTypeInput)
+                            {
+                                bool analysisTypeShouldShow = (ViewData.ModelState["Demographics"]?.Errors.Count ?? 0) > 0;
+                                var analysisTypeStyle = "accordion-collapse collapse accordion-content";
+                                var analysisTypeButtonStyle = "accordion-button accordion-button-secondary";
+
+                                if (analysisTypeShouldShow || Model.WorkflowStep == WorkflowStep.AnalysisTypeInput)
+                                {
+                                    analysisTypeStyle += " show";
+                                }
+                                else
+                                {
+                                    analysisTypeButtonStyle += " collapsed";
+                                }
+
+                                if (Model.WorkflowStep >= WorkflowStep.AnalysisTypeInput)
+                                {
+                                    analysisTypeStyle += " z-6";
+                                    analysisTypeButtonStyle += " pb-0";
+                                }
+
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="@analysisTypeButtonStyle" type="button" data-bs-toggle="collapse" data-bs-target="#analysis-type-input-accordion-item">
+                                            @if (Model.WorkflowStep == WorkflowStep.AnalysisTypeInput)
+                                            {
+                                                <div class="progress-node-wrapper-offset">
+                                                    <div class="progress-node"> </div>
+                                                </div>
+                                            }
+                                            else if (Model.WorkflowStep == WorkflowStep.FinalAnalysis)
+                                            {
+                                                <div class="progress-node-wrapper-offset">
+                                                    <div class="progress-node-checked"> </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="progress-node-checked"> </div>
+                                            }
+                                            <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Select the data to show for the geographies. Switching geographies to tracts will enable COI data." />
+                                            Analysis Type Input
+                                        </button>
+                                    </div>
+                                    <div class="@analysisTypeStyle" id="analysis-type-input-accordion-item">
+                                        <div class="accordion-body p-0 pt-2 d-flex">
+                                            <partial name="_AnalysisTypeInput" model=@Model />
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="accordion-button accordion-button-no-progress accordion-button-disabled accordion-button-secondary" type="button">
+                                            <div class="progress-node-wrapper-offset">
+                                                <div class="progress-node-disabled"></div>
+                                            </div>
+                                            <img src="~/icons/circle-i-blue.svg" class="info-tooltip me-2" data-toggle="tooltip" title="Select the data to show for the geographies. Switching geographies to tracts will enable COI data." />
+                                            <span class="text-disabled">Analysis Type Input</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="action-container p-1">
+                            <partial name="_AnalysisActions" model=@Model />
+                        </div>
+                        <div class="info-container p-1 flex-fill">
+                            @if (Model.WorkflowStep <= WorkflowStep.AnalysisInput)
+                            {
+                                <span class="text-primary" style="display:none" id="screen-size-warning">
+                                    For a better experience, please maximize your browser window. <a href="#" id="dismiss-screen-warning">Dismiss</a>
+                                </span>
+                            }
+                        </div>
+                        @if (Model.WorkflowStep >= WorkflowStep.GeographyInput)
+                        {
+                            <div class="accordion accordion-border">
+                                <div class="accordion-item">
+                                    <div class="accordion-header">
+                                        <button class="accordion-button collapsed accordion-button-no-progress" type="button" data-bs-toggle="collapse" data-bs-target="#layer-selection-accordion-item">
+                                            Toggle Map Layers
+                                        </button>
+                                    </div>
+                                    <div class="accordion-collapse collapse accordion-content z-6" id="layer-selection-accordion-item">
+                                        <div class="accordion-body p-0 py-2">
+                                            <partial name="_LayerSelection" model=@Model />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="action-container p-1 action-container-top-padding">
+                            <partial name="_SaveActions" model=@Model />
+                        </div>
+                        @await Component.InvokeAsync("SaveModal", Model)
+                        <div class="progress-line"></div>
+                    </form>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="flex-grow-1">
+            <div class="resultwrapper">
+
+                @if (!string.IsNullOrEmpty(Model.AlertMessage))
+                {
+                    if (!Model.Success)
+                    {
+                        <div class="align-self-center alert alert-top alert-danger alert-dismissible fade show text-center fixed-position" id="alert-failure" role="alert">
+                            <span class="oi oi-link-broken"></span>
+                            @Model.AlertMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="align-self-center alert alert-top alert-success alert-dismissible fade show text-center fixed-position" id="alert-success" role="alert">
+                            <span class="oi oi-link-intact"></span>
+                            @Model.AlertMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                }
+
+                <main class="d-flex flex-fill master-map-container" id="master-map-container">
+                    <div class="loading-dither">
+                        <div class="lds-dual-ring"></div>
+                    </div>
+                    <div class="bg-white flex-fill" id="cohort-map-container">
+                    </div>
+                    <div class="bg-white flex-fill display-none" id="context-map-container">
+                    </div>
+                </main>
+
+                @{
+                    var summaryTableShouldShow = (ViewData.ModelState["Geography"]?.Errors.Count ?? 0) > 0;
+                    var summaryTableStyle = "accordion-collapse collapse";
+                    var summaryTableButtonStyle = "accordion-button accordion-button-layout";
+
+                    var toggleFullScreenIcon = "display: none";
+                    var toggleFullScreenExitIcon = "display: none";
+
+                    if (Model.WorkflowStep == WorkflowStep.FinalAnalysis)
+                    {
+                        summaryTableStyle += " show";
+                        toggleFullScreenIcon = "";
+                    }
+                    else
+                        summaryTableButtonStyle += " collapsed";
+                }
+                <footer id="summaryTableFooter" class="full-screen-exit">
+                    <div class="accordion accordion-layout" id="summaryTable">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="@summaryTableButtonStyle" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Cohort Analysis, @DateTime.Now.ToString("MMMM yyyy") &nbsp;
+                                    <img src="~/icons/arrows-fullscreen.svg" id="fullscreenicon" style="@toggleFullScreenIcon"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target />
+                                    <img src="~/icons/fullscreen-exit.svg" id="fullscreen-exiticon" style="@toggleFullScreenExitIcon"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target />
+                                    <span class="studyAreaChanged" style='display: none;color:red;'><i>* Study area selection has changed, click the "Update" button to update the analysis table below.</i></span>
+                                    <span class="geographiesChanged" style='display: none;color:red;'><i>* Selected geographies were changed, click the "Update" button to update the analysis table below.</i></span>
+                                    <span class="dataTypeChanged" style='display: none;color:red;'><i>* Analysis type has changed, click the "Update" button to update the analysis table below.</i></span>
+                                    <span class="multipleChanged" style='display: none;color:red;'><i>* Multiple selections have changed, click the "Update" button to update the analysis table below.</i></span>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="@summaryTableStyle adjustAccordionHeight" aria-labelledby="headingOne" data-bs-parent="#summaryTable">
+                                <div class="accordion-body">
+                                    @if (Model.SummarizationColumns.Count == 0)
+                                    {
+                                        <p>Select an analysis type to see the statistics for the Cohort</p>
+                                    }
+                                    else if (Model.Demographics == "Rural Status")
+                                    {
+                                        <p>No summary available for the selected analysis</p>
+                                    }
+                                    else
+                                    {
+                                        <div class="list-group list-group-flush mx-3">
+                                            <div class="row">
+                                                <table id="summary-data-table" class="table">
+                                                    <tr>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td colspan="5" style="text-align: center;">Demographic Comparison Groups @(Model.Demographics == "Child Opportunity Index" ? "- N(%) of population in each group by census tract COI level" : "")</td>
+                                                    </tr>
+                                                    <tr>
+
+                                                        @if (Model.Demographics == "Percent Minoritized Population")
+                                                        {
+                                                            <th rowspan=8>Race (Any Ethnicity)</th>
+
+                                                        }
+                                                        else if (Model.Demographics == "Low Income Status")
+                                                        {
+                                                            <th rowspan=3>Updated Income Analysis</th>
+                                                        }
+                                                        else if (Model.Demographics == "Child Opportunity Index")
+                                                        {
+                                                            <th rowspan=7>Child Opportunity Index Level<br />(Nationally Normed)</th>
+                                                        }
+
+                                                        @if (Model.Demographics == "Low Income Status")
+                                                        {
+                                                            <th>Population by Income Level (%)</th>
+                                                        }
+                                                        else
+                                                        {
+                                                            <th></th>
+                                                        }
+                                                        <th>Cohort (@Model.Summarization.Total)</th>
+                                                        <th>Cohort Census Tracts (@Model.Summarization.CohortTractDataTotalValue.ToString("N0"))</th>
+                                                        <th><span class="studyAreaChanged" style="display: none;color:red">*</span>Study Area (@Model.Summarization.StudyAreaDataTotalValue.ToString("N0"))</th>
+                                                        <th>Kansas  (@Model.Summarization.KansasTotalValue.ToString("N0"))</th>
+                                                        <th>Missouri  (@Model.Summarization.MissouriTotalValue.ToString("N0"))</th>
+                                                        <th>US (@Model.Summarization.USTotalValue.ToString("N0"))</th>
+                                                    </tr>
+
+                                                    @{
+                                                        int i = 0;
+                                                        int count = Model.SummarizationColumns.Count();
+                                                    }
+                                                    @foreach (var header in Model.SummarizationColumns)
+                                                    {
+                                                        string style = @header.Equals("Unknown") ? "border-bottom: 3px solid black;" : string.Empty;
+                                                        string backgroundColor = string.IsNullOrEmpty(@Model.Summarization.FullCohortTotal[i].Trim()) ? "background-color: #bcbaba;" : string.Empty;
+                                                        string usBackgroundColor = string.IsNullOrEmpty(@Model.Summarization.USTotal[i].Trim()) ? "background-color: #bcbaba;" : string.Empty;
+                                                        <tr style="@style">
+
+                                                            @if (i + 2 == count && Model.Demographics == "Percent Minoritized Population")
+                                                            {
+                                                                <th rowspan=2> Ethnicity (Any Race)</th>
+                                                            }
+                                                            <td>@header</td>
+                                                            <td style="@backgroundColor">@Model.Summarization.FullCohortTotal[i]</td>
+                                                            <td>@Model.Summarization.CohortTractData[i]</td>
+                                                            <td>@Model.Summarization.StudyAreaData[i]</td>
+                                                            <td>@Model.Summarization.KansasTotal[i]</td>
+                                                            <td>@Model.Summarization.MissouriTotal[i]</td>
+                                                            <td style="@usBackgroundColor">@Model.Summarization.USTotal[i]</td>
+                                                        </tr>
+                                                        i++;
+                                                    }
+                                                </table>
+                                            </div>
+
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+@if (Model.FileMetaData != null && Model.FileMetaData.FileErrors.Count != 0)
+    @await Component.InvokeAsync("ErrorContentsModal", Model);
+@await Component.InvokeAsync("ExportMapModal")
+@section Scripts
+{
+    <script type="module">
+        var mapController = new CohortTool.MapController();
+        var loadController = new CohortTool.LoadController('master-map-container', ['study-area-text', 'select-all']);
+        loadController.initializeLoadTrigger('submit-btn');
+
+        let stateJson = @Html.Raw(Json.Serialize(@Model.StateFeatureCollection));
+        let countyJson = @Html.Raw(Json.Serialize(@Model.CountyFeatureCollection));
+        let tractJson = @Html.Raw(Json.Serialize(@Model.CensusTractFeatureCollection));
+        let addressJson = @Html.Raw(Json.Serialize(@Model.AddressFeatureCollection));
+        let contextDataBreaks = @Html.Raw(Json.Serialize(@Model.ContextDataBreaks));
+        let contextDataUnit = @Html.Raw(Json.Serialize(@Model.ContextDataUnit));
+        let contextLegendTitle = @Html.Raw(Json.Serialize(@Model.ContextLegendTitle));
+        let cohortStylePreferences = @Html.Raw(Json.Serialize(@Model.CohortStylePreferences));
+        let contextStylePreferences = @Html.Raw(Json.Serialize(@Model.ContextStylePreferences));
+        let cohortAnalysisMetadata = @Html.Raw(Json.Serialize(@Model.CohortAnalysisMetadata));
+        let contextAnalysisMetadata = @Html.Raw(Json.Serialize(@Model.ContextAnalysisMetadata));
+        let cohortAltDataBreaks = @Html.Raw(Json.Serialize(@Model.CohortAltDataBreaks));
+        let cohortAltDataUnit = @Html.Raw(Json.Serialize(@Model.CohortAltDataUnit));
+        let cohortAltLegendTitle = @Html.Raw(Json.Serialize(@Model.CohortAltLegendTitle));
+        let cohortDataBreaks = @Html.Raw(Json.Serialize(@Model.CohortDataBreaks));
+        let cohortDataUnit = @Html.Raw(Json.Serialize(@Model.CohortDataUnit));
+        let cohortLegendTitle = @Html.Raw(Json.Serialize(@Model.CohortLegendTitle));
+
+        @{
+            var geoLabel = "";
+        }
+        @if (@Model.Geography != null)
+        {
+
+            @if (@Model.Geography == @ShapeType.County)
+            {
+                geoLabel = "Counties";
+            }
+
+            @if (@Model.Geography == @ShapeType.CensusTract)
+            {
+                geoLabel = "Tracts";
+            }
+        }
+
+            let geoLabel = "@geoLabel";
+
+        mapController.InitializeCohortMap(stateJson, countyJson, tractJson, addressJson, cohortStylePreferences, cohortAnalysisMetadata, loadController);
+        mapController.InitializeCohortMapLegend(cohortLegendTitle, cohortDataBreaks, cohortDataUnit, cohortStylePreferences.precision, cohortAltLegendTitle, cohortAltDataBreaks, cohortAltDataUnit, "");
+        mapController.InitializeContextMap(stateJson, countyJson, tractJson, addressJson, contextStylePreferences, contextAnalysisMetadata, loadController);
+        mapController.InitializeContextMapLegend(contextLegendTitle, contextDataBreaks, contextDataUnit, contextStylePreferences.precision, geoLabel);
+        mapController.InitializeMapTriggers();
+        mapController.InitializeStyleMenuMirroring();
+
+        let showContext = @Model.ShowContextMap.ToString().ToLower();
+
+        let demographics = @Html.Raw(Json.Serialize(@Model.Demographics));
+        if (demographics != null) {
+            let summarization = @Html.Raw(Json.Serialize(@Model.Summarization));
+            let summarizationColumns = @Html.Raw(Json.Serialize(@Model.SummarizationColumns));
+            let records = @Html.Raw(Json.Serialize(@Model.Records));
+            let exportData = new CohortTool.ExportData(demographics, summarization, summarizationColumns, records);
+            exportData.InitializeTriggers();
+        }
+
+        CohortTool.ViewPane.InitializeTriggers();
+        CohortTool.StudyAreaSelection.InitializeTriggers(CohortTool.MapController.cohortMap, CohortTool.MapController.contextMap, loadController);
+
+        var userStateLoadController = new CohortTool.LoadController('save-user-state-btn');
+        userStateLoadController.initializeLoadTrigger("save-user-state-btn", true);
+        var userUpdateStateLoadController = new CohortTool.LoadController('update-user-state-btn');
+        userUpdateStateLoadController.initializeLoadTrigger("update-user-state-btn", true);
+        var userStateClient = new CohortTool.AnalysisUserStateClient(userStateLoadController, userUpdateStateLoadController);
+        userStateClient.InitializeTriggers();
+
+        if (@((Model.WorkflowStep <= WorkflowStep.AnalysisInput).ToString().ToLower())) {
+            function checkScreenDims() {
+                var win = $(window);
+                if ((window.outerWidth != screen.width || window.outerHeight == screen.height) && (win.height() < @Model.RecommendedHeight || win.width() < @Model.RecommendedWidth)) {
+                    $('#screen-size-warning').show();
+                }
+                else {
+                    $('#screen-size-warning').hide();
+                }
+            }
+
+            $(document).ready(function () {
+                checkScreenDims();
+            })
+
+            $(window).on('resize', function () {
+                checkScreenDims();
+            })
+
+            $("#dismiss-screen-warning").on("click", function(){
+                $(window).off('resize')
+                $('#screen-size-warning').hide();
+            })
+        }
+</script>
+}

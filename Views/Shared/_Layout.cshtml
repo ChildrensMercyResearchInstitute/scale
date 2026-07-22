@@ -1,0 +1,70 @@
+﻿@using CohortTool.Models.Configuration
+@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@inject IAuthorizationService AuthorizationService
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCALE @ViewData["Title"]</title>
+    @if (!string.IsNullOrEmpty(Company.FaviconUrl)) {
+        <link rel="icon" type="image/x-icon" href="@Company.FaviconUrl">
+    }
+    <link rel="stylesheet" href="~/lib/data-table/dist/css/dataTables.bootstrap5.css" />
+    <link rel="stylesheet" href="~/lib/data-table/dist/css/buttons.dataTables.min.css" />
+    <link rel="stylesheet" href="~/lib/data-table/dist/css/jszip.min.css" />
+    <script src="/js/app-client.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+</head>
+<body class="body-wrapper">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow p-0">
+            <div class="container-fluid" style="padding-left: 15px;">
+                @Html.Raw(Company.GetLogoImg("/Analysis/NewAnalysis"))
+                @if (User != null && (await AuthorizationService.AuthorizeAsync(User, "StatsViewerPolicy")).Succeeded)
+                {
+                    <a class="navbar-brand text-light" asp-controller="Admin" asp-action="Index"><span style="font-size: 0.9em; margin-left: 20px;"><img src="~/icons/bar-chart-fill.svg"/>&nbsp Admin Stats</span></a>
+                }
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuItems" aria-controls="menuItems"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse" id="menuItems"></div>
+                <div>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid main-wrapper">
+        <main role="main" style="height:100%">
+            <partial name="_ContactUsPartial" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-light text-center footer-wrappper">
+        <div class="container-fluid">
+            ©Copyright @DateTime.Now.Year @Company.Name
+            @if (!string.IsNullOrEmpty(Configuration["USER_GUIDE_URL"])) {
+                <text> |</text> <a href="@Configuration["USER_GUIDE_URL"]" target="_blank"> User Guide</a>
+            }
+            <text> |</text> <a href="#contactUsModal" role="button" data-bs-toggle="modal"> Contact Us</a>
+            <text> | Map data from</text> <a href="https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#Attribution_text" target="_blank"> OpenStreetMaps</a>
+            </br>
+        </div>
+    </footer>  
+
+    <script src="~/lib/data-table/dist/js/dataTables.js"></script>
+    <script src="~/lib/data-table/dist/js/dataTables.bootstrap5.js"></script>
+    <script src="~/lib/data-table/dist/js/moment.min.js"></script>
+    <script src="~/lib/data-table/dist/js/datetime-moment.js"></script>
+    <script src="~/lib/data-table/dist/js/dataTables.buttons.min.js"></script>
+    <script src="~/lib/data-table/dist/js/jszip.min.js"></script>
+    <script src="~/lib/data-table/dist/js/pdfmake.min.js"></script>
+    <script src="~/lib/data-table/dist/js/vfs_fonts.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,44 @@
+﻿@model AnalysisViewModel
+
+<div class="modal fade" id="fileContentErrorModal" tabindex="-1" aria-labelledby="fileContentErrorModal"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fileContentErrorModalLabel">Errors in File ( First 50 )</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="height: 500px !important; overflow-y: scroll">
+                @if (Model.FileMetaData != null)
+                {
+
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">Row Number</th>
+                                <th scope="col">Error</th>
+                            </tr>
+                        </thead>
+                        <tbody>                        
+                            @{int counter = 0;}
+                            @foreach (KeyValuePair<int, string> fileError in Model.FileMetaData.FileErrors)
+                            {
+                                @if(counter>50)                                    
+                                    break;                                    
+                                <tr>
+                                <th scope="row">@fileError.Key</th>
+                                <td>@fileError.Value</td>
+                                </tr>
+                                counter++;
+                            }                            
+                       </tbody>
+                 </table>
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+               
+            </div>
+        </div>
+    </div>
+</div>
